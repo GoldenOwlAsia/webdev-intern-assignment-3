@@ -63,3 +63,4 @@ Don't forget to add `README.md` which includes guide to run your project locally
 # Contributors
 
 - Edric Cao (from GO)
+"This is an additional line in readme file" 
