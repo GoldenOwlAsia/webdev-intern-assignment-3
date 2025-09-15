@@ -1,10 +1,17 @@
 import axios from 'axios';
 
-const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+// API Base URL - supports both development and production
+const API_BASE = process.env.REACT_APP_API_URL || 
+                (process.env.NODE_ENV === 'production' 
+                  ? 'https://your-backend-url.com' 
+                  : 'http://localhost:8000');
 
 const api = axios.create({
   baseURL: API_BASE,
   timeout: 10000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
 });
 
 export const SUBJECTS = {

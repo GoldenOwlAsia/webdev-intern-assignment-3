@@ -144,14 +144,40 @@ Giao diện được tối ưu cho:
 
 ## 🚀 Deploy
 
-### Backend
-- Có thể deploy lên Heroku, Railway, hoặc VPS
-- Cần cấu hình environment variables cho production
+### Frontend (Vercel)
+1. **Push lên GitHub**
+2. **Connect Vercel** với repository
+3. **Configure**:
+   - Framework: React
+   - Root Directory: `frontend/`
+   - Build Command: `npm run build`
+   - Output Directory: `build`
+4. **Environment Variables**:
+   - `REACT_APP_API_URL`: Backend URL
+5. **Deploy** 🎉
 
-### Frontend
-- Sẵn sàng deploy lên **Vercel** hoặc Netlify
-- Build command: `npm run build`
-- Output directory: `build/`
+### Backend (Railway/Heroku)
+1. **Railway** (Recommended):
+   - Connect GitHub repo
+   - Auto-detect Python
+   - Set `CORS_ORIGINS` = Frontend URL
+2. **Heroku**:
+   ```bash
+   heroku create your-backend-name
+   heroku config:set CORS_ORIGINS=https://your-frontend.vercel.app
+   git subtree push --prefix=backend heroku main
+   ```
+
+### Docker
+```bash
+# Development
+docker-compose up --build
+
+# Production  
+docker-compose -f docker-compose.prod.yml up --build
+```
+
+**📖 Chi tiết**: Xem [DEPLOYMENT.md](./DEPLOYMENT.md)
 
 ## 🛠️ Tech Stack
 
