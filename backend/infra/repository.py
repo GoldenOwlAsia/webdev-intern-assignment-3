@@ -1,5 +1,6 @@
 from typing import List, Optional, Iterable, Dict
 from sqlalchemy.orm import Session
+from sqlalchemy import func, case
 from ..domain.models import Student
 from ..domain.subjects import SUBJECTS
 
@@ -16,19 +17,48 @@ class StudentRepository:
     def all(self) -> List[Student]:
         return self.db.query(Student).all()
 
-    # --- projections for reports ---
+    # --- optimized projections for reports ---
     def subject_values(self) -> Dict[str, Iterable[Optional[float]]]:
-        data = {s: [] for s in SUBJECTS}
-        for st in self.all():
-            for s in SUBJECTS:
-                data[s].append(getattr(st, s))
+        """Optimized: Use SQL aggregation instead of loading all records"""
+        data = {}
+        for subject in SUBJECTS:
+            # Get all non-null values for this subject
+            values = self.db.query(getattr(Student, subject))\
+                          .filter(getattr(Student, subject).isnot(None))\
+                          .all()
+            data[subject] = [v[0] for v in values]
         return data
 
+    def subject_levels_count(self) -> Dict[str, Dict[str, int]]:
+        """Get count by levels using SQL aggregation - much faster"""
+        result = {}
+        
+        for subject in SUBJECTS:
+            attr = getattr(Student, subject)
+            
+            # Count by levels using SQL CASE
+            levels = self.db.query(
+                func.sum(case((attr >= 8, 1), else_=0)).label('excellent'),
+                func.sum(case(((attr >= 6) & (attr < 8), 1), else_=0)).label('good'),
+                func.sum(case(((attr >= 4) & (attr < 6), 1), else_=0)).label('average'),
+                func.sum(case((attr < 4, 1), else_=0)).label('poor')
+            ).filter(attr.isnot(None)).first()
+            
+            result[subject] = {
+                '>=8': levels.excellent or 0,
+                '6-8': levels.good or 0,
+                '4-6': levels.average or 0,
+                '<4': levels.poor or 0
+            }
+            
+        return result
+
     def top10_A(self) -> List[Student]:
-        # Sắp xếp theo tổng điểm khối A
-        students = self.all()
-        return sorted(
-            students,
-            key=lambda s: (s.toan or 0) + (s.vat_li or 0) + (s.hoa_hoc or 0),
-            reverse=True
-        )[:10]
+        # Optimized: Use SQL to calculate and sort
+        return self.db.query(Student)\
+                     .filter(Student.toan.isnot(None),
+                            Student.vat_li.isnot(None), 
+                            Student.hoa_hoc.isnot(None))\
+                     .order_by((Student.toan + Student.vat_li + Student.hoa_hoc).desc())\
+                     .limit(10)\
+                     .all()

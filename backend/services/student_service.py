@@ -16,8 +16,8 @@ class StudentService:
 
     # Báo cáo 4 mức điểm
     def report_levels(self) -> Dict[str, Dict[str, int]]:
-        values = self.repo.subject_values()
-        return SubjectManager.levels_report(values)
+        # Use optimized SQL aggregation method
+        return self.repo.subject_levels_count()
 
     # Top 10 khối A
     def top10_A(self) -> List[TopAItem]:
@@ -26,7 +26,26 @@ class StudentService:
 
     # Phổ điểm theo môn
     def subject_distribution(self, subject: str, step: float):
-        if subject not in SUBJECTS:
-            raise ValueError("Invalid subject")
-        values = self.repo.subject_values()[subject]
+        # Map common aliases to correct subject keys
+        subject_aliases = {
+            'van': 'ngu_van',
+            'văn': 'ngu_van', 
+            'anh': 'ngoai_ngu',
+            'ly': 'vat_li',
+            'lý': 'vat_li',
+            'hoa': 'hoa_hoc',
+            'sinh': 'sinh_hoc', 
+            'su': 'lich_su',
+            'sử': 'lich_su',
+            'dia': 'dia_li',
+            'địa': 'dia_li'
+        }
+        
+        # Use alias if provided, otherwise use original subject
+        actual_subject = subject_aliases.get(subject, subject)
+        
+        if actual_subject not in SUBJECTS:
+            raise ValueError(f"Invalid subject: {subject}. Valid subjects: {', '.join(SUBJECTS)}")
+        
+        values = self.repo.subject_values()[actual_subject]
         return SubjectManager.histogram(values, step)

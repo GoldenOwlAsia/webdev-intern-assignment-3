@@ -97,7 +97,7 @@ function ScoreLookup() {
                         <Form.Label className="fw-semibold">Số báo danh</Form.Label>
                         <Form.Control
                           type="text"
-                          placeholder="Nhập số báo danh (VD: 01234567)"
+                          placeholder="Nhập số báo danh (VD: 01000001)"
                           value={sbd}
                           onChange={(e) => setSbd(e.target.value)}
                           disabled={loading}
