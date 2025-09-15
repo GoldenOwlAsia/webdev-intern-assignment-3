@@ -1,65 +1,237 @@
-# G-Scores
+# G-Scores - Hệ thống tra cứu điểm thi THPT Quốc Gia 2024
 
-This is the instruction for web developer intern assignment at [Golden Owl](https://goldenowl.asia). You will build a simple web.
+Dự án web application tra cứu điểm thi THPT với backend FastAPI và frontend React.
 
-Web template example. Hope you will make it more beautiful !!!
+## 🎯 Tính năng
 
-![template example](./screenshots/mockup-ui.png) 
-# Requirements
-1. From the raw data file ([diem_thi_thpt_2024.csv](./dataset/diem_thi_thpt_2024.csv)) save it into the database with the appropriate structure
+### Must Have (Đã hoàn thành)
+- ✅ **Tra cứu điểm theo SBD**: Form nhập số báo danh và hiển thị kết quả chi tiết
+- ✅ **Báo cáo thống kê**: Charts hiển thị phân bố điểm theo 4 mức độ (≥8, 6-8, 4-6, <4) cho tất cả môn học
+- ✅ **Top 10 khối A**: Danh sách 10 thí sinh có điểm cao nhất khối A (Toán + Lý + Hóa)
+- ✅ **Responsive Design**: Giao diện tương thích trên desktop, tablet và mobile
 
-2. Your application should have at least features in [Must have](#must-have), things in [Nice to have](#nice-to-have) is optional (but yeah, it's attractive if you have).
+### Nice to Have
+- ✅ **Modern UI/UX**: Sử dụng Bootstrap 5 và Google Fonts (Rubik)
+- ✅ **Charts**: Biểu đồ Bar và Doughnut chart với Chart.js
+- ✅ **API Integration**: RESTful API với error handling
 
-### Must have:
-- The conversion of raw data into the database must be coded and located in this source code. (**hint**: recommend use migration and seeder)
-- Write a feature to check score from registration number input
-- Write a feature report. There will be 4 levels including: >=8 points, 8 points > && >=6 points, 6 points > && >= 4 points, < 4 points
-    - Statistics of the number of students with scores in the above 4 levels by subjects. (Chart)
-- List top 10 students of group A including (math, physics, chemistry)
-### Nice to have:
+## 🏗️ Kiến trúc dự án
 
-- Responsive design (look good on all devices: desktops, tablets & mobile phones).
-- Setup project use Docker.
-- Deploy the application to go live.
+```
+webdev-intern-assignment-3/
+├── backend/                    # FastAPI Backend
+│   ├── api/                   # API routers
+│   ├── core/                  # Config & database
+│   ├── domain/                # Models & schemas
+│   ├── infra/                 # Repository layer
+│   ├── services/              # Business logic
+│   └── dataset/               # Raw data CSV
+├── frontend/                  # React Frontend
+│   ├── public/
+│   ├── src/
+│   │   ├── components/        # React components
+│   │   ├── pages/             # Page components
+│   │   ├── services/          # API services
+│   │   └── App.js
+└── README.md
+```
 
-# Technical Requirements
+## 🚀 Hướng dẫn chạy local
+
+### Yêu cầu hệ thống
+- Python 3.12+ (với conda environment)
+- Node.js 16+
+- npm hoặc yarn
+
+### Backend (FastAPI)
+
+1. **Kích hoạt môi trường conda:**
+```bash
+conda activate go
+```
+
+2. **Di chuyển vào thư mục backend:**
+```bash
+cd backend
+```
+
+3. **Cài đặt dependencies:**
+```bash
+pip install -r ../requirements.txt
+```
+
+4. **Chạy server:**
+```bash
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Backend sẽ chạy tại: **http://localhost:8000**
+
+### Frontend (React)
+
+1. **Mở terminal mới và di chuyển vào thư mục frontend:**
+```bash
+cd frontend
+```
+
+2. **Cài đặt dependencies:**
+```bash
+npm install
+```
+
+3. **Chạy React app:**
+```bash
+npm start
+```
+
+Frontend sẽ chạy tại: **http://localhost:3000**
+
+## 📋 API Endpoints
+
+### Students
+- `GET /student/{sbd}` - Tra cứu thí sinh theo SBD
+- `GET /top10A` - Top 10 thí sinh khối A
+
+### Reports  
+- `GET /subjects` - Danh sách môn học
+- `GET /report` - Báo cáo thống kê 4 mức điểm
+- `GET /subject-distribution/{subject}` - Phân bố điểm theo môn
+
+### Root
+- `GET /` - Health check
+
+## 🎨 Screenshots
+
+### Trang chủ
+- Hero section với call-to-action
+- Feature cards giới thiệu tính năng
+- Thống kê tổng quan
+
+### Tra cứu điểm
+- Form nhập SBD với validation
+- Hiển thị điểm từng môn học
+- Tính điểm theo khối thi (A, A1, B, C, D)
+
+### Báo cáo thống kê
+- Bar chart tổng quan tất cả môn
+- Doughnut chart chi tiết theo môn
+- Thống kê số liệu
+
+### Top 10 khối A
+- Ranking với badges
+- Progress bars hiển thị tỷ lệ điểm
+- Thống kê tổng quan top 10
+
+## 🔧 Cấu hình
+
+### Backend
+- Database: SQLite (scores.db)
+- CORS: Configured for frontend integration
+- Port: 8000
 
 ### Frontend
-You can use any front-end library/framework like React, Angular, Vue, ... or just simple things with HTML + CSS + Javascript (JQuery).
-- For JS intern use React you need to have: 
-  * React Hooks
-- Fonts (optional);
-  - [https://fonts.google.com/specimen/Rubik?query=Rubik](https://fonts.google.com/specimen/Rubik?query=Rubik)
-- You can use some available interfaces such as: [AdminLTe](https://adminlte.io/), [TailAdmin](https://tailadmin.com/)...
-  
-### Backend: 
-Choose one of your applied back-end libraries/frameworks: Maybe Laravel(PHP), Ruby on Rails, NestJS (NodeJs), Django (Python), unlimited framework... or a structure that you come up with yourselt. 
-- **Mandatory** use of **OOP programming** for managing subjects.
-- Need form validation and logic tightening.
-- For NodeJs, use TypeScript is a plus.
-- Use ORM for interacting with Database.
-- Database: You can use postgreSQL, Mysql, mongoDB... to manage or cache the data. 
+- Proxy: http://localhost:8000 (backend)
+- Port: 3000
+- UI Framework: Bootstrap 5
+- Charts: Chart.js + react-chartjs-2
 
-### Deployment
-Some providers allow free deployment for the trial version  (note: Maybe some suppliers will update their policies and prices)
+## 📱 Responsive Design
 
-- Heroku - https://heroku.com - Deploying Front & Backend
-- Vercel (Zeit) - https://vercel.com - Deploying Front & Backend apps at free of cost
-- Fly - https://fly.io - Deploying Front & Backend apps at free of cost
-- Deta - https://deta.sh - Deploying Node.js and Python apps and APIs. They support most web frameworks like Express, Koa, Flask, and FastAPI. They also provide a very fast and powerful NoSQL database for free.
-- Heliohost - https://heliohost.org - PHP, Ruby on rails, perl, django, java(jsp)
-- `...`
-# Submission
+Giao diện được tối ưu cho:
+- **Desktop**: Full features với layout 2-3 cột
+- **Tablet**: Responsive grid system
+- **Mobile**: Single column layout, touch-friendly
 
-After completing the assignment, please push the source code to remote repository (github/gitlab), then send us the link to your repository.
+## 🚀 Deploy
 
-Don't forget to add `README.md` which includes guide to run your project locally and demo link.
+### Backend
+- Có thể deploy lên Heroku, Railway, hoặc VPS
+- Cần cấu hình environment variables cho production
 
+### Frontend
+- Sẵn sàng deploy lên **Vercel** hoặc Netlify
+- Build command: `npm run build`
+- Output directory: `build/`
 
-**GOOD LUCK!!!**
+## 🛠️ Tech Stack
 
-![Your Code Work](./screenshots/meme.png)
+### Backend
+- **Framework**: FastAPI
+- **Database**: SQLite + SQLAlchemy
+- **Data Processing**: Pandas
+- **Validation**: Pydantic v2
 
-# Contributors
+### Frontend
+- **Framework**: React 18
+- **Routing**: React Router v6
+- **UI**: Bootstrap 5 + React Bootstrap
+- **Charts**: Chart.js + react-chartjs-2
+- **HTTP Client**: Axios
 
-- Edric Cao (from GO)
+## 📊 Data Structure
+
+### Student Model
+```python
+{
+    "id": int,
+    "sbd": str,
+    "toan": float,
+    "ngu_van": float,
+    "ngoai_ngu": float,
+    "vat_li": float,
+    "hoa_hoc": float,
+    "sinh_hoc": float,
+    "lich_su": float,
+    "dia_li": float,
+    "gdcd": float,
+    "ma_ngoai_ngu": str
+}
+```
+
+### Report Levels
+```python
+{
+    "subject_name": {
+        ">=8": int,    # Xuất sắc
+        "6-8": int,    # Khá  
+        "4-6": int,    # Trung bình
+        "<4": int      # Yếu
+    }
+}
+```
+
+## 👨‍💻 Development
+
+### Thêm tính năng mới
+1. Backend: Thêm endpoint trong `api/`
+2. Frontend: Thêm service trong `services/` và component trong `pages/`
+3. Update routing trong `App.js`
+
+### Testing
+- Backend: FastAPI có built-in testing với pytest
+- Frontend: React Testing Library
+
+## 📝 Notes
+
+- Database được tự động tạo từ CSV data khi chạy backend lần đầu
+- Frontend có error handling và loading states
+- API có CORS configured cho development
+- Responsive design theo mobile-first approach
+
+## 🤝 Contributing
+
+1. Fork the project
+2. Create feature branch
+3. Commit changes
+4. Push to branch
+5. Open Pull Request
+
+## 📄 License
+
+This project is for educational purposes (Golden Owl Internship Assignment).
+
+---
+
+**Developed by**: [Your Name]  
+**Assignment**: Golden Owl Web Developer Intern  
+**Year**: 2024

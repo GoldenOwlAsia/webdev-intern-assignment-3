@@ -3,4 +3,4 @@ uvicorn
 sqlalchemy
 pandas
 pydantic>=2
-pydantic-settings>=2
+

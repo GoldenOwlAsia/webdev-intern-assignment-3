@@ -1,10 +1,9 @@
-from pydantic_settings import BaseSettings, SettingsConfigDict
+import os
 
-class Settings(BaseSettings):
-    # đổi được bằng ENV: DATABASE_URL, CORS_ORIGINS (","-separated)
-    DATABASE_URL: str = "sqlite:///./scores.db"
-    CORS_ORIGINS: str = "*"
 
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+class Settings:
+    def __init__(self):
+        self.DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./scores.db")
+        self.CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*")
 
 settings = Settings()
